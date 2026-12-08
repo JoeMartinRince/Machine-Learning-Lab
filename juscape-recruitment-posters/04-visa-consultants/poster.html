@@ -1,0 +1,164 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>JUSCAPE — Visa Consultants</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+:root{--em:#0F3B2E;--em2:#145040;--ivory:#F4EEE3;--paper:#F5F0E5;--gold:#C2A267;--gold2:#A98A52;--navy:#1B2F4E;--ink:#1F2A2A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+.poster{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'DM Sans',sans-serif;color:var(--ivory);
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 28%,rgba(40,110,85,.45),rgba(40,110,85,0) 70%),
+    radial-gradient(ellipse 80% 45% at 42% 66%,rgba(34,96,74,.55),rgba(34,96,74,0) 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%,#13493A 0%,#0E3A2D 55%,#0A2A21 100%);}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;z-index:20;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1 0'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>");}
+
+/* ---------- map ---------- */
+.map{position:absolute;left:0;top:140px;width:1080px;height:414px;opacity:.20;filter:blur(1.6px)}
+.routes{position:absolute;left:0;top:0;z-index:2;filter:blur(.3px)}
+
+/* ---------- header ---------- */
+.logo{position:absolute;left:66px;top:50px;width:160px;z-index:5}
+.toplbl{position:absolute;right:72px;top:78px;font-size:13px;letter-spacing:.44em;font-weight:600;color:var(--gold);z-index:5}
+
+.head{position:absolute;left:0;right:0;top:196px;text-align:center;z-index:6}
+.h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:100px;line-height:.92;letter-spacing:-.01em;color:var(--ivory);text-shadow:0 4px 30px rgba(5,25,18,.6)}
+.h1 i{display:block;font-weight:400;font-size:122px;color:#D3B57A}
+.hiring{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:36px;font-size:14px;letter-spacing:.5em;padding-left:.5em;font-weight:600;color:var(--gold)}
+.hiring:before,.hiring:after{content:"";width:56px;height:1px;background:rgba(194,162,103,.8)}
+.role{font-weight:700;font-size:64px;letter-spacing:.07em;padding-left:.07em;line-height:1;margin-top:18px;color:#FFFFFF}
+.line{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:28px;color:rgba(244,238,227,.82);margin-top:18px}
+
+/* ---------- desk still life ---------- */
+.o{position:absolute}
+.sheet{width:320px;height:428px;background:var(--paper);border-radius:2px;
+  box-shadow:0 2px 2px rgba(0,0,0,.18),18px 26px 36px rgba(3,20,14,.5)}
+.sheet:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%,rgba(120,100,60,.06))}
+.sA{left:92px;top:694px;transform:rotate(-7deg)}
+.sA .ln{position:absolute;left:30px;right:30px;height:2px;background:#e2dccd}
+.sB{left:150px;top:672px;transform:rotate(2.5deg);padding:34px 32px;color:var(--ink)}
+.sB .k{font-size:9px;letter-spacing:.36em;font-weight:700;color:var(--gold2)}
+.sB h4{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;line-height:1;color:var(--em);margin:8px 0 18px}
+.sB .it{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;color:#2d3535;padding:9px 0;border-bottom:1px solid #e6e0d2}
+.sB .cb{width:15px;height:15px;border:1.5px solid #9f8a5f;border-radius:2px;position:relative;flex:none}
+.sB .cb.on:after{content:"";position:absolute;left:3.5px;top:0px;width:5px;height:9px;border:solid var(--em);border-width:0 2px 2px 0;transform:rotate(40deg)}
+.stamp{position:absolute;right:26px;bottom:24px;width:104px;height:104px;transform:rotate(-14deg);opacity:.78}
+
+.pp{left:404px;top:770px;width:204px;height:286px;border-radius:9px;transform:rotate(11deg);text-align:center;color:#D9BF86;
+  background:radial-gradient(ellipse 90% 70% at 25% 15%,#2a4569,#1B2F4E 55%,#14233b);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset -7px 0 12px rgba(0,0,0,.3),2px 3px 3px rgba(0,0,0,.25),24px 30px 36px rgba(3,18,12,.55)}
+.pp .w{position:absolute;left:0;right:0;top:40px;font-size:14px;letter-spacing:.44em;padding-left:.44em;font-weight:600}
+.pp svg{position:absolute;left:58px;top:96px}
+.pp .w2{position:absolute;left:0;right:0;bottom:38px;font-size:9px;letter-spacing:.5em;padding-left:.5em;opacity:.85}
+.pp .chip{position:absolute;left:50%;bottom:62px;width:26px;height:18px;margin-left:-13px;border:1.3px solid #D9BF86;border-radius:3px;opacity:.85}
+
+.gshadow{left:682px;top:712px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(2,16,11,.65) 30%,rgba(2,16,11,0) 70%)}
+.globe{left:646px;top:668px;width:330px;height:330px}
+.ring{left:632px;top:654px;width:358px;height:358px;border-radius:50%;border:6px solid transparent;
+  background:conic-gradient(from 200deg,#f3dc9f,#a6844a 25%,#e8cf92 50%,#8a6a36 75%,#f3dc9f) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0) border-box;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0) border-box;
+  filter:drop-shadow(6px 10px 8px rgba(0,0,0,.45))}
+.pivot{left:803px;top:651px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f6e2ad,#9c7a43);box-shadow:3px 4px 5px rgba(0,0,0,.45)}
+
+.pen{left:560px;top:1086px;width:420px;height:15px;border-radius:8px;transform:rotate(-11deg);
+  background:linear-gradient(180deg,#26302d,#070b0a 50%,#26302d);box-shadow:16px 16px 14px rgba(2,16,11,.55)}
+.pen:before{content:"";position:absolute;right:-6px;top:0;width:118px;height:15px;border-radius:0 8px 8px 0;background:linear-gradient(180deg,#f4dfa6,#b8975b 50%,#7a5f30)}
+.pen:after{content:"";position:absolute;left:0;top:0;width:58px;height:15px;border-radius:8px 0 0 8px;background:linear-gradient(180deg,#f4dfa6,#b8975b 50%,#7a5f30);clip-path:polygon(0 30%,100% 0,100% 100%,0 70%)}
+.pclip{position:absolute;right:20px;top:-5px;width:150px;height:5px;border-radius:3px;background:linear-gradient(90deg,#f0d898,#a6844a);box-shadow:8px 8px 6px rgba(2,16,11,.4)}
+
+/* ---------- footer ---------- */
+.foot{position:absolute;left:60px;right:60px;top:1156px;z-index:8}
+.foot .rule{height:1px;background:linear-gradient(90deg,rgba(194,162,103,0),rgba(194,162,103,.85) 15%,rgba(194,162,103,.85) 85%,rgba(194,162,103,0))}
+.cols{display:flex;margin-top:20px}
+.col{flex:1;padding-right:16px}
+.col+.col{padding-left:18px;border-left:1px solid rgba(194,162,103,.4)}
+.col .l{font-size:13px;letter-spacing:.34em;color:var(--gold);font-weight:600}
+.col .v{font-size:21px;line-height:1.3;margin-top:8px;color:#EFE6D2}
+.col .v span{border-bottom:1px dashed rgba(217,195,145,.75)}
+.sign{position:absolute;left:60px;right:60px;bottom:26px;display:flex;align-items:center;gap:22px;z-index:8}
+.sign .wm{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;letter-spacing:.48em;color:var(--ivory)}
+.sign .ln{flex:1;height:1px;background:rgba(194,162,103,.45)}
+.sign .tg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:27px;color:#D3B57A}
+</style></head>
+<body>
+<div class="poster">
+  <img class="map" src="../_assets/worldmap-dots.png" alt="">
+  <svg class="routes" width="1080" height="700">
+    <defs><radialGradient id="glow"><stop offset="0" stop-color="#F3D99B" stop-opacity=".9"/><stop offset="1" stop-color="#F3D99B" stop-opacity="0"/></radialGradient></defs>
+    <g fill="none" stroke="#C9A867" stroke-width="1.3" stroke-linecap="round" opacity=".55" stroke-dasharray="1 6">
+      <path d="M769 350 Q 650 200 540 226"/>
+      <path d="M769 350 Q 520 160 318 258"/>
+      <path d="M769 350 Q 880 230 959 273"/>
+      <path d="M769 350 Q 820 380 851 376"/>
+      <path d="M769 350 Q 720 300 690 259"/>
+      <path d="M769 350 Q 790 300 771 250"/>
+      <path d="M769 350 Q 740 330 706 304"/>
+    </g>
+    <g>
+      <circle cx="769" cy="350" r="10" fill="url(#glow)"/><circle cx="769" cy="350" r="3.6" fill="#F3D99B"/>
+      <g fill="#E8CF92"><circle cx="540" cy="226" r="2.6"/><circle cx="318" cy="258" r="2.6"/><circle cx="959" cy="273" r="2.6"/><circle cx="851" cy="376" r="2.6"/><circle cx="690" cy="259" r="2.6"/><circle cx="771" cy="250" r="2.6"/><circle cx="706" cy="304" r="2.6"/></g>
+    </g>
+    </svg>
+
+  <img class="logo" src="../_assets/logo-ivory.png" alt="JUSCAPE">
+  <div class="toplbl">JUSCAPE CAREERS</div>
+
+  <div class="head">
+    <div class="h1">Help the world<i>feel closer.</i></div>
+    <div class="hiring">WE’RE HIRING</div>
+    <div class="role">VISA CONSULTANTS</div>
+    <div class="line">Be part of making international travel journeys possible.</div>
+  </div>
+
+  <!-- still life -->
+  <div class="o sheet sA">
+    <div class="ln" style="top:60px;right:120px"></div><div class="ln" style="top:84px"></div><div class="ln" style="top:108px"></div>
+    <div class="ln" style="top:132px;right:80px"></div><div class="ln" style="top:176px"></div><div class="ln" style="top:200px;right:150px"></div>
+  </div>
+  <div class="o sheet sB">
+    <div class="k">TRAVEL DOCUMENTS</div>
+    <h4>Checklist</h4>
+    <div class="it"><i class="cb on"></i>Valid passport</div>
+    <div class="it"><i class="cb on"></i>Photographs</div>
+    <div class="it"><i class="cb on"></i>Travel itinerary</div>
+    <div class="it"><i class="cb on"></i>Hotel confirmation</div>
+    <div class="it"><i class="cb"></i>Travel insurance</div>
+    <div class="it"><i class="cb"></i>Supporting documents</div>
+    <svg class="stamp" viewBox="0 0 120 120">
+      <defs><path id="cp" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+      <g fill="none" stroke="#A98A52"><circle cx="60" cy="60" r="56" stroke-width="2"/><circle cx="60" cy="60" r="34" stroke-width="1.2"/></g>
+      <text font-family="DM Sans" font-weight="700" font-size="10.5" letter-spacing="3.2" fill="#A98A52"><textPath href="#cp">JUSCAPE · ESCAPE TO HAPPINESS ·</textPath></text>
+      <path d="M44 66 L76 54 M62 50 L70 56 L60 62 M48 62 L52 66" stroke="#A98A52" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="o pp">
+    <div class="w">PASSPORT</div>
+    <svg width="88" height="88" viewBox="0 0 70 70" fill="none" stroke="#D9BF86" stroke-width="1.2">
+      <circle cx="35" cy="35" r="30"/><ellipse cx="35" cy="35" rx="13" ry="30"/><path d="M5 35H65M10 20H60M10 50H60M35 5V65"/>
+    </svg>
+    <div class="chip"></div>
+    <div class="w2">TRAVEL DOCUMENT</div>
+  </div>
+
+  <div class="o gshadow"></div>
+  <img class="o globe" src="../_assets/globe-top.png" alt="">
+  <div class="o ring"></div>
+  <div class="o pivot"></div>
+
+  <div class="o pen"><i class="pclip"></i></div>
+
+  <div class="foot">
+    <div class="rule"></div>
+    <div class="cols">
+      <div class="col"><div class="l">EXPERIENCE</div><div class="v"><span>[Experience requirement – confirm]</span></div></div>
+      <div class="col"><div class="l">LOCATION</div><div class="v"><span>[Location – confirm]</span></div></div>
+      <div class="col"><div class="l">APPLY</div><div class="v"><span>[Contact number / Email – confirm]</span></div></div>
+    </div>
+  </div>
+  <div class="sign"><div class="wm">JUSCAPE</div><div class="ln"></div><div class="tg">Escape to Happiness</div></div>
+
+  <div class="grain"></div>
+</div>
+</body></html>

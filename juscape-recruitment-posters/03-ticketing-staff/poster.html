@@ -1,0 +1,151 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>JUSCAPE — Ticketing Staff</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&display=block" rel="stylesheet">
+<style>
+:root{--navy:#0A2342;--navy2:#0E2F57;--blue:#14457A;--orange:#F07A2B;--orange2:#E8692A;--white:#FFFFFF;--champ:#D8C08E;--paper:#FBF9F4;--ink:#0A2342}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+.poster{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'DM Sans',sans-serif;background:var(--navy)}
+
+/* ---------- sky ---------- */
+.sky{position:absolute;left:0;top:0;width:1080px;height:860px;
+  background:linear-gradient(180deg,#1b3554 0%,#5a5e6b 40%,#e0975a 70%,#f6c27a 78%,#8a6a5a 100%);}
+.sky .ph{position:absolute;inset:0;background:url('../_assets/clouds-golden.jpg') 50% 62%/cover no-repeat;filter:saturate(1.08) contrast(1.04)}
+.sky .tint{position:absolute;inset:0;background:
+   linear-gradient(180deg,rgba(10,35,66,.88) 0%,rgba(10,35,66,.45) 22%,rgba(10,35,66,0) 42%),
+   radial-gradient(ellipse 50% 22% at 50% 64%,rgba(255,170,80,.35),rgba(255,170,80,0) 70%),
+   linear-gradient(180deg,rgba(10,35,66,0) 70%,rgba(10,35,66,.85) 92%,#0A2342 100%)}
+.plane{position:absolute;left:470px;top:262px;width:540px;transform:scaleX(-1) rotate(16deg);z-index:3;
+  filter:sepia(.55) saturate(1.45) hue-rotate(-10deg) brightness(.9) contrast(1.1) drop-shadow(0 24px 26px rgba(20,15,30,.4))}
+.route{position:absolute;inset:0;z-index:2;pointer-events:none}
+
+/* ---------- header ---------- */
+.logo{position:absolute;right:66px;top:56px;width:168px;z-index:6}
+.head{position:absolute;left:70px;top:70px;z-index:6;color:#fff}
+.kick{font-size:13px;letter-spacing:.44em;font-weight:600;color:var(--champ);display:flex;align-items:center;gap:14px}
+.kick:before{content:"";width:34px;height:1.5px;background:var(--orange)}
+.ready{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:74px;line-height:1;margin-top:20px;color:#fff}
+.take{font-weight:900;font-size:124px;white-space:nowrap;line-height:.86;letter-spacing:-.02em;margin-top:2px;color:#fff;text-shadow:0 6px 30px rgba(5,20,40,.35)}
+.take span{color:var(--orange)}
+
+/* ---------- boarding pass ---------- */
+.pass{position:absolute;left:46px;right:46px;top:688px;height:592px;z-index:7;display:flex;
+  filter:drop-shadow(0 34px 40px rgba(2,10,25,.55))}
+.main,.stub{position:relative;background:var(--paper);height:100%}
+.main{flex:1;border-radius:26px 0 0 26px;overflow:hidden}
+.stub{width:262px;border-radius:0 26px 26px 0;overflow:hidden}
+/* perforation: notches + dashed line */
+.perf{position:absolute;left:726px;top:0;bottom:0;width:2px;z-index:9;
+  background:repeating-linear-gradient(180deg,#c8ccd4 0 8px,transparent 8px 16px);margin-top:40px;height:512px}
+.notch{position:absolute;left:705px;width:44px;height:44px;border-radius:50%;background:var(--navy);z-index:9}
+.notch.t{top:-22px}.notch.b{bottom:-22px}
+
+.band{height:76px;background:linear-gradient(90deg,var(--navy) 0%,var(--blue) 100%);display:flex;align-items:center;padding:0 36px;gap:18px;color:#fff}
+.band .bw{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;letter-spacing:.42em}
+.band .lbl{margin-left:auto;font-size:12px;letter-spacing:.44em;font-weight:700;color:var(--champ)}
+.stub .band{padding:0 26px;justify-content:space-between}
+.stub .band .lbl{margin-left:0}
+.stub .band svg{opacity:.9}
+
+.body{padding:30px 40px 0 40px;position:relative}
+.hiring{display:inline-flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.36em;font-weight:800;color:var(--orange2)}
+.hiring i{width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.role{font-weight:900;color:var(--ink);font-size:98px;line-height:.86;letter-spacing:-.02em;margin-top:14px}
+.line{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:31px;color:#33435a;margin-top:18px}
+
+.trip{display:flex;align-items:center;margin-top:26px;padding-top:22px;border-top:1.5px dashed #d6d9de}
+.pt .l{font-size:12px;letter-spacing:.34em;font-weight:700;color:#8a93a3;display:flex;align-items:center;gap:7px}
+.pt .c{font-weight:800;font-size:40px;letter-spacing:.02em;color:var(--ink);margin-top:4px;line-height:1}
+.pt.r{text-align:right}.pt.r .l{justify-content:flex-end}
+.mid{flex:1;position:relative;height:40px;margin:18px 22px 0}
+.mid:before{content:"";position:absolute;left:0;right:0;top:19px;border-top:2px dotted #b9c0cb}
+.mid svg{position:absolute;left:50%;top:6px;margin-left:-15px;background:var(--paper);padding:0 6px;box-sizing:content-box}
+
+.fields{display:flex;margin-top:26px;gap:0}
+.f{flex:1;padding-right:18px}
+.f+.f{padding-left:18px;border-left:1.5px solid #e4e6ea}
+.f .l{font-size:12.5px;letter-spacing:.34em;font-weight:700;color:#8a93a3}
+.f .v{font-size:20px;line-height:1.3;font-weight:600;color:var(--ink);margin-top:8px}
+.f .v span{background:rgba(240,122,43,.12);border-bottom:1.5px dashed var(--orange);padding:0 2px}
+
+/* stub */
+.sbody{padding:28px 26px 0}
+.sbody .row{margin-bottom:18px}
+.sbody .l{font-size:12px;letter-spacing:.34em;font-weight:700;color:#8a93a3}
+.sbody .v{font-weight:800;font-size:25px;color:var(--ink);margin-top:3px;letter-spacing:.01em}
+.sbody .v.o{color:var(--orange2)}
+.codes{position:absolute;left:26px;right:26px;bottom:112px;height:62px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 14px,transparent 14px 16px,var(--ink) 16px 17px,transparent 17px 21px);opacity:.88}
+.sign{position:absolute;left:26px;right:26px;bottom:30px;text-align:left}
+.sign .wm{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;letter-spacing:.42em;color:var(--ink)}
+.sign .tg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--orange2);margin-top:2px}
+
+/* deco codes on the pass background */
+.ghost{position:absolute;right:30px;top:96px;font-weight:900;font-size:150px;line-height:1;letter-spacing:-.02em;color:rgba(10,35,66,.04);z-index:0}
+
+.foot{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:10.5px;letter-spacing:.5em;color:rgba(216,192,142,.6);z-index:6}
+</style></head>
+<body>
+<div class="poster">
+  <div class="sky"><div class="ph"></div><div class="tint"></div></div>
+
+  <!-- route lines with destination codes -->
+  <svg class="route" width="1080" height="860">
+    <path d="M -20 560 C 240 470, 520 520, 760 380 S 1020 200, 1110 160" fill="none" stroke="#F4B26E" stroke-width="1.6" stroke-dasharray="3 9" stroke-linecap="round" opacity=".85"/>
+    <path d="M -20 640 C 300 600, 640 640, 1100 520" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="2 10" stroke-linecap="round" opacity=".45"/>
+    <g font-family="DM Sans" font-weight="700" font-size="12" letter-spacing="3" fill="#FFE2BD" opacity=".85">
+      <circle cx="96" cy="528" r="3.5" fill="#F07A2B"/><text x="62" y="512">COK</text>
+      <circle cx="760" cy="380" r="3.5" fill="#F07A2B"/><text x="772" y="400">ALA</text>
+      <circle cx="420" cy="619" r="3" fill="#fff"/><text x="400" y="604" fill="#fff" opacity=".7">GYD</text>
+      <circle cx="980" cy="560" r="3" fill="#fff"/><text x="958" y="586" fill="#fff" opacity=".7">TBS</text>
+    </g>
+  </svg>
+
+  <img class="plane" src="../_assets/plane-cutout.png" alt="">
+
+  <div class="head">
+    <div class="kick">JUSCAPE CAREERS</div>
+    <div class="ready">Ready for</div>
+    <div class="take">TAKE‑OFF<span>?</span></div>
+  </div>
+  <img class="logo" src="../_assets/logo-ivory.png" alt="JUSCAPE">
+
+  <!-- boarding pass (design element) -->
+  <div class="pass">
+    <div class="main">
+      <div class="band"><div class="bw">JUSCAPE</div><div class="lbl">CAREER PASS</div></div>
+      
+      <div class="body">
+        <div class="hiring"><i></i>WE’RE HIRING</div>
+        <div class="role">TICKETING<br>STAFF</div>
+        <div class="line">Be part of the journey behind every booking.</div>
+        <div class="trip">
+          <div class="pt"><div class="l">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#8a93a3"><path d="M2.5 19h19v2h-19zM22.07 9.64c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49L21 11.49c.81-.23 1.28-1.05 1.07-1.85z"/></svg>DEPARTURE</div><div class="c">PASSION</div></div>
+          <div class="mid"><svg width="30" height="28" viewBox="0 0 24 24" fill="#F07A2B"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/></svg></div>
+          <div class="pt r"><div class="l">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#8a93a3"><path d="M2.5 19h19v2h-19zM9.68 13.27l4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43 5.31 1.43z"/></svg>ARRIVAL</div><div class="c">CAREER</div></div>
+        </div>
+        <div class="fields">
+          <div class="f"><div class="l">EXPERIENCE</div><div class="v"><span>[Experience requirement – confirm]</span></div></div>
+          <div class="f"><div class="l">LOCATION</div><div class="v"><span>[Job location – confirm]</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="stub">
+      <div class="band"><div class="lbl">BOARD</div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#D8C08E"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(45 12 12)"/></svg></div>
+      <div class="sbody">
+        <div class="row"><div class="l">POSITION</div><div class="v">Ticketing</div></div>
+        <div class="row"><div class="l">STATUS</div><div class="v o">Now hiring</div></div>
+        <div class="row"><div class="l">APPLY</div><div class="v" style="font-size:19px;line-height:1.3;font-weight:600;margin-top:6px"><span style="background:rgba(240,122,43,.12);border-bottom:1.5px dashed #F07A2B;padding:0 2px">[Contact information – confirm]</span></div></div>
+      </div>
+      <div class="codes"></div>
+      <div class="sign"><div class="wm">JUSCAPE</div><div class="tg">Escape to Happiness</div></div>
+    </div>
+    <div class="perf"></div>
+    <div class="notch t"></div><div class="notch b"></div>
+  </div>
+</div>
+</body></html>
